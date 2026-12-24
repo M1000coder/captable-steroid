@@ -14,7 +14,7 @@ table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}th,td{padding:9
 .small{opacity:.82;font-size:.92rem}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.warn{background:#3a2a10;border:1px solid #a97b1e;padding:12px;border-radius:12px}
 @media(max-width:640px){.wrap{padding:12px}th,td{padding:7px 4px;font-size:.92rem}}
 </style></head><body>
-<header><div class="wrap"><span class="badge">FREE · MIT · LOCAL-FIRST · NO SIGN-UP</span><h1>Cap Table Steroid</h1><p class="tag">Founders, options, rounds, dilution and exit waterfall — in one free file, before a lawyer's bill teaches you the hard way.</p>
+<header><div class="wrap"><span class="badge">FREE · LOCAL-FIRST · NO SIGN-UP</span><h1>Cap Table Steroid</h1><p class="tag">Founders, options, rounds, dilution and exit waterfall — in one free file, before a lawyer's bill teaches you the hard way.</p>
 <div class="row"><button onclick="loadSample()">Load sample data</button><button class="secondary" onclick="exportJSON()">Export JSON</button>
 <label for="importFile" style="margin:0">Import JSON</label><input id="importFile" type="file" accept="application/json" style="max-width:260px" onchange="importJSON(event)"></div>
 <p class="small">Your data stays in this browser (localStorage). Nothing is uploaded. Works offline after download.</p></div></header>
@@ -42,7 +42,7 @@ table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}th,td{padding:9
 <label for="exitVal">Exit value ($)</label><input id="exitVal" type="number" min="0" value="30000000" oninput="render()"><div id="water"></div></section>
 <section class="card"><h2>Valuation</h2><label for="valuation">Company valuation ($)</label><input id="valuation" type="number" min="0" value="20000000" oninput="render()"></section>
 
-<footer class="card"><h2>Honest limits</h2><p id="limits"></p><p class="small">One free HTML file. No CDN, no tracking, no account. MIT licensed.</p></footer></main>
+<footer class="card"><h2>Honest limits</h2><p id="limits"></p><p class="small">One free HTML file. No CDN, no tracking, no account.</p></footer></main>
 <script>
 //PURE_START
 

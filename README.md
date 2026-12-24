@@ -4,7 +4,7 @@
 
 **Founders, options, rounds, dilution and exit waterfall — in one free file, before a lawyer's bill teaches you the hard way.**
 
-Free forever · MIT · one HTML file · local-first · no sign-up, no CDN, no tracking.
+Free forever · one HTML file · local-first · no sign-up, no CDN, no tracking.
 
 ## The problem
 
@@ -44,6 +44,3 @@ node tests/test.js
 
 Pure logic lives between `//PURE_START` and `//PURE_END` in `index.html`; the test extracts and verifies it directly — no dependencies.
 
-## Licence
-
-MIT — free for personal and commercial use. See [LICENSE](LICENSE).
