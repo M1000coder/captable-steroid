@@ -2,7 +2,10 @@
 
 ![Cap Table Steroid](assets/hero.svg)
 
-**Founders, options, rounds, dilution and exit waterfall — in one free file, before a lawyer's bill teaches you the hard way.**
+**See your dilution before you sign the term sheet.**
+
+> Proof: fully-diluted ownership, round modelling, option-pool sizing (who really pays for the pool) and an educational exit waterfall.
+> **Try it: open `index.html`, model one round, check founder ownership after.**
 
 Free forever · one HTML file · local-first · no sign-up, no CDN, no tracking.
 
@@ -43,4 +46,3 @@ node tests/test.js
 ```
 
 Pure logic lives between `//PURE_START` and `//PURE_END` in `index.html`; the test extracts and verifies it directly — no dependencies.
-
