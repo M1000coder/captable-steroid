@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cap Table Steroid</title><meta name="description" content="Founders, options, rounds, dilution and exit waterfall — in one free file, before a lawyer's bill teaches you the hard way."><style>:root{--a:#38e1c6;--d:#07332e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#eef2ff;line-height:1.5}
+a{color:var(--a)}header{padding:28px 20px;background:linear-gradient(135deg,#111a38,var(--d));border-bottom:3px solid var(--a)}
+.wrap{max-width:1080px;margin:auto;padding:20px}h1{font-size:clamp(2rem,6vw,3.4rem);margin:.1em 0;line-height:1.05}.tag{font-size:1.15rem;opacity:.92;max-width:760px}
+.badge{display:inline-block;background:var(--a);color:#08101f;font-weight:800;padding:4px 10px;border-radius:999px;font-size:.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:#151d36;border:1px solid #2a3763;border-radius:16px;padding:18px;margin:16px 0}
+.stat{font-size:1.9rem;font-weight:900;color:var(--a)}label{display:block;font-weight:700;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #43538a;background:#0d1430;color:#fff;font:inherit}
+button{background:var(--a);color:#08101f;border:0;padding:11px 16px;border-radius:10px;font-weight:800;cursor:pointer;margin:6px 6px 6px 0}
+button.secondary{background:#26335f;color:#fff}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}th,td{padding:9px;border-bottom:1px solid #2a3763;text-align:left}
+.bar{height:14px;background:#26335f;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--a)}
+.small{opacity:.82;font-size:.92rem}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.warn{background:#3a2a10;border:1px solid #a97b1e;padding:12px;border-radius:12px}
+@media(max-width:640px){.wrap{padding:12px}th,td{padding:7px 4px;font-size:.92rem}}
+</style></head><body>
+<header><div class="wrap"><span class="badge">FREE · MIT · LOCAL-FIRST · NO SIGN-UP</span><h1>Cap Table Steroid</h1><p class="tag">Founders, options, rounds, dilution and exit waterfall — in one free file, before a lawyer's bill teaches you the hard way.</p>
+<div class="row"><button onclick="loadSample()">Load sample data</button><button class="secondary" onclick="exportJSON()">Export JSON</button>
+<label for="importFile" style="margin:0">Import JSON</label><input id="importFile" type="file" accept="application/json" style="max-width:260px" onchange="importJSON(event)"></div>
+<p class="small">Your data stays in this browser (localStorage). Nothing is uploaded. Works offline after download.</p></div></header>
+<main class="wrap">
+<section class="grid" aria-label="Key numbers"><div class="card"><div class="small">Fully diluted shares</div><div class="stat" id="sTotal">–</div></div>
+<div class="card"><div class="small">Price / share (from valuation)</div><div class="stat" id="sPrice">–</div></div>
+<div class="card"><div class="small">Largest holder</div><div class="stat" id="sTop">–</div></div></section>
+<section class="card"><h2>Who owns what?</h2><div id="table"></div></section>
+<section class="card"><h2>Add a holder</h2><form onsubmit="addHolder(event)">
+<label for="hName">Name</label><input id="hName" required placeholder="e.g. Alex Founder">
+<label for="hType">Type</label><select id="hType"><option>Founder</option><option>Investor</option><option>Option pool</option><option>Employee</option><option>Advisor</option></select>
+<label for="hShares">Shares</label><input id="hShares" type="number" min="1" required value="500000">
+<label for="hPref">Liquidation preference paid in ($) — investors only</label><input id="hPref" type="number" min="0" value="0">
+<button type="submit">Add holder</button></form></section>
+<section class="card"><h2>Model a funding round</h2><p class="small">See dilution instantly, before you sign anything.</p><form onsubmit="doRound(event)">
+<label for="rName">New investor</label><input id="rName" required value="Series A Fund">
+<label for="rShares">New shares issued</label><input id="rShares" type="number" min="1" required value="2000000">
+<label for="rPrice">Price per share ($)</label><input id="rPrice" type="number" min="0" step="0.01" required value="2.50">
+<button type="submit">Apply round</button></form><p id="roundOut" aria-live="polite"></p></section>
+<section class="grid"><div class="card"><h2>Option pool sizer</h2><label for="poolPct">Target pool (% of post-pool total)</label>
+<input id="poolPct" type="number" min="1" max="49" value="15" oninput="render()"><p id="poolOut"></p></div>
+<div class="card"><h2>Vesting check</h2><label for="vMonths">Months elapsed (4-yr vest, 1-yr cliff, on 1,000,000 shares)</label>
+<input id="vMonths" type="number" min="0" max="48" value="18" oninput="render()"><p id="vestOut"></p></div></section>
+<section class="card"><h2>Exit waterfall (educational)</h2><p class="warn">Simplified participating-preference model for learning. <strong>Not legal or financial advice.</strong> Real terms (participation caps, seniority, convertibles, taxes) change outcomes — use a lawyer for real deals.</p>
+<label for="exitVal">Exit value ($)</label><input id="exitVal" type="number" min="0" value="30000000" oninput="render()"><div id="water"></div></section>
+<section class="card"><h2>Valuation</h2><label for="valuation">Company valuation ($)</label><input id="valuation" type="number" min="0" value="20000000" oninput="render()"></section>
+
+<footer class="card"><h2>Honest limits</h2><p id="limits"></p><p class="small">One free HTML file. No CDN, no tracking, no account. MIT licensed.</p></footer></main>
+<script>
+//PURE_START
+
+function totalShares(h){return h.reduce((s,x)=>s+(+x.shares||0),0)}
+function computeOwnership(h){const t=totalShares(h);return h.map(x=>({...x,pct:t?x.shares/t*100:0}))}
+function pricePerShare(valuation,shares){return shares>0?valuation/shares:0}
+function applyRound(h,name,shares,price){const next=h.map(x=>({...x}));const ex=next.find(x=>x.name===name);
+ if(ex){ex.shares+=shares;ex.pref=(ex.pref||0)+shares*price}else next.push({name,type:'Investor',shares,pref:shares*price});
+ return {holders:next,raised:shares*price,totalShares:totalShares(next),investorPct:totalShares(next)?shares/totalShares(next)*100:0}}
+function optionPoolShares(h,poolPct){const t=totalShares(h);if(poolPct<=0||poolPct>=100)return 0;return Math.round(t*poolPct/(100-poolPct))}
+function dilutionPercent(before,after){return before? (before-after)/before*100:0}
+function vestingShares(total,months,cliff,duration){if(months<cliff)return 0;return Math.floor(total*Math.min(1,months/duration))}
+function waterfall(exitValue,h){let remaining=Math.max(0,exitValue);const prefs=h.map(x=>{const due=Math.min(remaining,x.pref||0);remaining-=due;return{name:x.name,prefPaid:due,common:0,total:due}});
+ const t=totalShares(h);h.forEach((x,i)=>{const c=t?remaining*x.shares/t:0;prefs[i].common=c;prefs[i].total+=c});return prefs}
+function validateHolder(x){return !!(x&&x.name&&x.name.trim()&&+x.shares>0)}
+function formatNum(n){return new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(+n||0)}
+
+//PURE_END
+
+let state=JSON.parse(localStorage.getItem('captable-steroid')||'null')||{holders:[]};
+function save(){localStorage.setItem('captable-steroid',JSON.stringify(state))}
+function loadSample(){state={holders:[{name:'Alice Founder',type:'Founder',shares:4000000,pref:0},{name:'Bob Founder',type:'Founder',shares:3000000,pref:0},{name:'Seed Fund',type:'Investor',shares:1000000,pref:500000},{name:'Option pool',type:'Option pool',shares:1000000,pref:0}]};save();render()}
+function addHolder(e){e.preventDefault();const x={name:hName.value,type:hType.value,shares:+hShares.value,pref:+hPref.value};if(!validateHolder(x))return alert('Name and positive shares required');state.holders.push(x);save();render();e.target.reset()}
+function doRound(e){e.preventDefault();const before=computeOwnership(state.holders);const r=applyRound(state.holders,rName.value,+rShares.value,+rPrice.value);state.holders=r.holders;save();render();
+ roundOut.textContent=`Raised $${formatNum(r.raised)}. New investor holds ${r.investorPct.toFixed(2)}% post-round. `+(before[0]?`${before[0].name} diluted by ${dilutionPercent(before[0].pct,computeOwnership(state.holders)[0].pct).toFixed(1)}% relatively.`:'')}
+function delHolder(i){state.holders.splice(i,1);save();render()}
+function render(){document.getElementById('limits').textContent='Educational model only — not legal, tax, or financial advice. It does not handle SAFEs/convertible notes, multiple share classes with seniority, anti-dilution, or jurisdiction-specific rules. Verify with qualified counsel.';
+ const own=computeOwnership(state.holders);sTotal.textContent=formatNum(totalShares(state.holders));
+ sPrice.textContent='$'+pricePerShare(+valuation.value,totalShares(state.holders)).toFixed(4);
+ const top=own.slice().sort((a,b)=>b.pct-a.pct)[0];sTop.textContent=top?top.name+' '+top.pct.toFixed(1)+'%':'—';
+ table.innerHTML=own.length?'<table><thead><tr><th>Holder</th><th>Type</th><th>Shares</th><th>Ownership</th><th></th><th></th></tr></thead><tbody>'+own.map((x,i)=>`<tr><td>${esc(x.name)}</td><td>${esc(x.type)}</td><td>${formatNum(x.shares)}</td><td>${x.pct.toFixed(2)}%</td><td style="min-width:90px"><div class="bar"><i style="width:${x.pct}%"></i></div></td><td><button class="secondary" onclick="delHolder(${i})" aria-label="Delete ${esc(x.name)}">Delete</button></td></tr>`).join('')+'</tbody></table>':'<p>No holders yet — load the sample or add one.</p>';
+ poolOut.textContent=`To reach ${poolPct.value}% pool you would add ${formatNum(optionPoolShares(state.holders,+poolPct.value))} new pool shares (founders absorb this dilution).`;
+ vestOut.textContent=`Vested: ${formatNum(vestingShares(1000000,+vMonths.value,12,48))} of 1,000,000 shares.`;
+ const w=waterfall(+exitVal.value,state.holders);
+ water.innerHTML=w.length?'<table><thead><tr><th>Holder</th><th>Preference paid</th><th>Share of remainder</th><th>Total</th></tr></thead><tbody>'+w.map(x=>`<tr><td>${esc(x.name)}</td><td>$${formatNum(x.prefPaid)}</td><td>$${formatNum(x.common)}</td><td><strong>$${formatNum(x.total)}</strong></td></tr>`).join('')+'</tbody></table>':'<p>Add holders first.</p>';}
+if(!state.holders.length)loadSample();
+
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+function exportJSON(){download('cap-table-steroid.json',JSON.stringify(state,null,2))}
+function importJSON(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{state=JSON.parse(t);save();render()}catch(x){alert('Invalid JSON file')}})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script></body></html>
